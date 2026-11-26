@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta
+      name="description"
+      content="Encontre seu próximo tênis esportivo na Passo Forte. Escolha o modelo, a numeração e os acessórios."
+    />
+    <title>Passo Forte — Tênis esportivos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"
+      defer
+    ></script>
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Passo Forte, início">
+        <img class="brand-logo" src="logo.svg" alt="" />
+        <span class="brand-name">passo <b>forte</b></span>
+      </a>
+      <a class="cart-shortcut" href="#checkout" aria-label="Abrir carrinho">
+        <span>Carrinho</span><b id="cart-count">0</b>
+      </a>
+      <a class="location" href="#horario"
+        ><span class="pin" aria-hidden="true">⌖</span
+        ><span>Sena Madureira <small>AC, Brasil</small></span></a
+      >
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> MOVIMENTO COM ESTILO
+          </p>
+          <h1 id="hero-title">Seu ritmo<br />pede <em>um novo passo.</em></h1>
+          <p class="hero-subtitle">
+            Conforto, desempenho e estilo para acompanhar o seu ritmo.
+          </p>
+          <div class="store-status" id="horario">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="store-state">Consultando horário</span>
+            <span class="status-divider" aria-hidden="true"></span>
+            <span class="hours" id="store-hours">Confira nossos horários</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="sun-disc"></div>
+          <img
+            class="shoe-product-image"
+            src="assets/tenis-verde.webp"
+            alt="Tênis esportivo verde e branco, visto de lado"
+            fetchpriority="high"
+          />
+          <div class="art-caption">pronto pra correr <span>✳</span></div>
+        </div>
+        <div class="hero-index">
+          <span>01</span><i></i> VISTA SEU PRÓXIMO PASSO
+        </div>
+      </section>
+
+      <section class="builder" id="cardapio" aria-labelledby="builder-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> ESCOLHA O SEU
+            </p>
+            <h2 id="builder-title">Encontre seu tênis</h2>
+          </div>
+          <p class="section-note">
+            Escolha um modelo e complete<br class="desktop-only" />
+            com até <strong id="limit-label">3 acessórios</strong>.
+          </p>
+        </div>
+        <div class="builder-grid">
+          <div class="choices">
+            <section class="choice-section" aria-labelledby="sizes-title">
+              <div class="choice-title">
+                <span class="step">01</span>
+                <div>
+                  <h3 id="sizes-title">Escolha o modelo</h3>
+                  <p>Encontre o tênis certo para o seu ritmo.</p>
+                </div>
+              </div>
+              <div
+                class="size-list"
+                id="size-list"
+                role="radiogroup"
+                aria-labelledby="sizes-title"
+              ></div>
+            </section>
+            <section
+              class="choice-section customer-details"
+              aria-labelledby="customer-details-title"
+            >
+              <div class="choice-title">
+                <span class="step">02</span>
+                <div>
+                  <h3 id="customer-details-title">Escolha tamanho e cor</h3>
+                  <p>Informe sua preferência para este modelo.</p>
+                </div>
+              </div>
+              <div class="customer-options" id="customer-options">
+                <label class="customer-field" for="shoe-size">
+                  <span
+                    >Tamanho do calçado <small>BR / US masculino</small></span
+                  >
+                  <select id="shoe-size" name="shoe-size" required>
+                    <option value="">Selecione o tamanho</option>
+                  </select>
+                </label>
+                <label class="customer-field" for="shoe-color">
+                  <span>Cor desejada</span>
+                  <select id="shoe-color" name="shoe-color" required>
+                    <option value="">Selecione a cor</option>
+                  </select>
+                </label>
+                <label
+                  class="customer-field custom-color-field"
+                  id="custom-color-field"
+                  for="custom-color"
+                  hidden
+                >
+                  <span>Qual cor você procura?</span>
+                  <input
+                    id="custom-color"
+                    name="custom-color"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Digite a cor desejada"
+                  />
+                </label>
+              </div>
+              <p class="size-note">
+                Conversão US masculino de referência Nike; a numeração pode
+                variar por marca.
+                <a
+                  href="https://static.nike.com.br/web/prd/tabela-de-medidas.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Consulte a tabela oficial</a
+                >
+                e confirme a disponibilidade na finalização.
+              </p>
+            </section>
+            <section
+              class="choice-section toppings-section"
+              aria-labelledby="toppings-title"
+            >
+              <div class="choice-title">
+                <span class="step">03</span>
+                <div>
+                  <h3 id="toppings-title">Complete seu kit</h3>
+                  <p id="topping-hint">Escolha até 3 acessórios.</p>
+                </div>
+                <span class="selection-count" id="selection-count">0 / 3</span>
+              </div>
+              <div class="topping-list" id="topping-list"></div>
+              <p
+                class="inline-message"
+                id="inline-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </section>
+          </div>
+          <aside class="order-card" aria-labelledby="order-title">
+            <div class="order-card-top">
+              <span class="order-kicker">SUA ESCOLHA</span
+              ><span class="order-spark" aria-hidden="true">✳</span>
+            </div>
+            <h3 id="order-title">Seu próximo<br />passo começa aqui.</h3>
+            <div class="order-items" id="order-items">
+              <p class="empty-order">Seu kit começa<br />com um modelo.</p>
+            </div>
+            <button class="reset-button" id="reset-button" type="button">
+              ↺ <span>Recomeçar pedido</span>
+            </button>
+            <div class="order-total">
+              <span>Valor do item</span><strong id="total">R$ 0,00</strong>
+            </div>
+            <button
+              class="primary-action add-cart-button"
+              id="add-to-cart-button"
+              type="button"
+            >
+              <span>Adicionar ao carrinho</span
+              ><span aria-hidden="true">＋</span>
+            </button>
+            <p class="order-footnote" id="send-note">
+              Selecione modelo, numeração e cor para adicionar.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section
+        class="checkout-section"
+        id="checkout"
+        aria-labelledby="checkout-title"
+      >
+        <div class="section-heading checkout-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> SEU PEDIDO</p>
+            <h2 id="checkout-title">Carrinho e finalização</h2>
+          </div>
+          <p class="section-note">
+            Confira os itens, informe o endereço<br class="desktop-only" />
+            e escolha como prefere pagar.
+          </p>
+        </div>
+        <div class="checkout-grid" id="checkout-grid">
+          <div class="checkout-main">
+            <section class="checkout-panel" aria-labelledby="cart-title">
+              <div class="checkout-panel-heading">
+                <div>
+                  <span class="step">01</span>
+                  <h3 id="cart-title">Seu carrinho</h3>
+                </div>
+                <span id="cart-count-label">0 itens</span>
+              </div>
+              <div id="cart-items" class="cart-items">
+                <p class="empty-order">
+                  Seu carrinho está vazio.<br />Escolha um tênis para começar.
+                </p>
+              </div>
+            </section>
+            <section class="checkout-panel" aria-labelledby="address-title">
+              <div class="checkout-panel-heading">
+                <div>
+                  <span class="step">02</span>
+                  <h3 id="address-title">Endereço de entrega</h3>
+                </div>
+              </div>
+              <div class="address-grid">
+                <label class="checkout-field"
+                  ><span>Nome completo</span
+                  ><input id="customer-name" autocomplete="name"
+                /></label>
+                <label class="checkout-field"
+                  ><span>Telefone</span
+                  ><input
+                    id="customer-phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="(00) 00000-0000"
+                /></label>
+                <label class="checkout-field cep-field"
+                  ><span>CEP</span>
+                  <div class="cep-input-row">
+                    <input
+                      id="customer-cep"
+                      inputmode="numeric"
+                      autocomplete="postal-code"
+                      maxlength="9"
+                      placeholder="00000-000"
+                    /><button id="lookup-cep" type="button">Buscar CEP</button>
+                  </div></label
+                >
+                <p
+                  class="cep-status"
+                  id="cep-status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Digite seu CEP para preencher o endereço.
+                </p>
+                <label class="checkout-field address-street"
+                  ><span>Rua</span
+                  ><input id="customer-street" autocomplete="address-line1"
+                /></label>
+                <label class="checkout-field"
+                  ><span>Número</span
+                  ><input id="customer-number" autocomplete="address-line2"
+                /></label>
+                <label class="checkout-field"
+                  ><span>Complemento <small>opcional</small></span
+                  ><input id="customer-complement"
+                /></label>
+                <label class="checkout-field"
+                  ><span>Bairro</span><input id="customer-neighborhood"
+                /></label>
+                <label class="checkout-field"
+                  ><span>Cidade</span
+                  ><input id="customer-city" autocomplete="address-level2"
+                /></label>
+                <label class="checkout-field"
+                  ><span>UF</span
+                  ><input
+                    id="customer-state"
+                    maxlength="2"
+                    autocomplete="address-level1"
+                /></label>
+              </div>
+              <div class="freight-box">
+                <span class="freight-icon" aria-hidden="true">⌖</span>
+                <div>
+                  <strong>Frete</strong>
+                  <p id="freight-status">
+                    Cotação automática ainda não configurada.
+                  </p>
+                </div>
+                <strong class="freight-value" id="freight-value">—</strong>
+              </div>
+            </section>
+            <section class="checkout-panel" aria-labelledby="payment-title">
+              <div class="checkout-panel-heading">
+                <div>
+                  <span class="step">03</span>
+                  <h3 id="payment-title">Forma de pagamento</h3>
+                </div>
+              </div>
+              <div class="payment-options">
+                <label class="payment-option"
+                  ><input type="radio" name="payment" value="pix" /><span
+                    class="payment-mark"
+                    >PIX</span
+                  ><span
+                    ><strong>Pix</strong
+                    ><small>5% de desconto no valor dos produtos</small></span
+                  ><b class="payment-check"></b
+                ></label>
+                <label class="payment-option"
+                  ><input type="radio" name="payment" value="card" /><span
+                    class="payment-mark card-mark"
+                    >▰</span
+                  ><span
+                    ><strong>Cartão</strong
+                    ><small>Pagamento combinado com a loja</small></span
+                  ><b class="payment-check"></b
+                ></label>
+                <label class="payment-option"
+                  ><input type="radio" name="payment" value="boleto" /><span
+                    class="payment-mark boleto-mark"
+                    >▤</span
+                  ><span
+                    ><strong>Boleto</strong
+                    ><small>Pagamento combinado com a loja</small></span
+                  ><b class="payment-check"></b
+                ></label>
+              </div>
+              <p class="payment-note">
+                Ambiente de demonstração: nenhuma cobrança real será feita nesta
+                versão do site.
+              </p>
+            </section>
+          </div>
+          <aside class="checkout-summary" aria-labelledby="summary-title">
+            <p class="order-kicker">RESUMO</p>
+            <h3 id="summary-title">Fechando seu pedido</h3>
+            <div class="summary-row">
+              <span>Produtos</span><strong id="cart-subtotal">R$ 0,00</strong>
+            </div>
+            <div class="summary-row discount-row" id="discount-row" hidden>
+              <span>Desconto PIX (5%)</span
+              ><strong id="pix-discount">− R$ 0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Frete</span
+              ><strong id="summary-freight">A consultar</strong>
+            </div>
+            <div class="summary-final">
+              <span>Produtos após desconto</span
+              ><strong id="checkout-total">R$ 0,00</strong>
+            </div>
+            <button
+              class="primary-action checkout-finish"
+              id="finish-order"
+              type="button"
+            >
+              <span>Continuar para pagamento</span
+              ><span aria-hidden="true">→</span>
+            </button>
+            <p class="order-footnote">
+              Pagamento e frete são apenas demonstrações; nenhuma cobrança ou
+              cotação real está conectada.
+            </p>
+          </aside>
+        </div>
+        <section
+          class="purchase-success"
+          id="purchase-success"
+          aria-labelledby="success-title"
+          hidden
+        >
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="success-kicker">PASSO FORTE · DEMONSTRAÇÃO</p>
+          <h2 id="success-title">Obrigado pela compra!</h2>
+          <p class="success-message">
+            Seu pedido de demonstração foi finalizado. Nenhum pagamento real foi
+            processado.
+          </p>
+          <div class="confirmation-card">
+            <div>
+              <span>Status</span
+              ><strong class="demo-status">APROVADO · SIMULAÇÃO</strong>
+            </div>
+            <div>
+              <span>Pedido</span><strong id="success-order-id">—</strong>
+            </div>
+            <div>
+              <span>Transação simulada</span
+              ><strong id="success-payment-id">—</strong>
+            </div>
+            <div>
+              <span>Pagamento</span><strong id="success-payment">—</strong>
+            </div>
+            <div>
+              <span>Valor dos produtos</span
+              ><strong id="success-total">—</strong>
+            </div>
+            <div>
+              <span>Confirmação simulada</span
+              ><strong id="success-date">—</strong>
+            </div>
+            <div>
+              <span>Entrega para</span><strong id="success-address">—</strong>
+            </div>
+          </div>
+          <p class="delivery-message">
+            Previsão de entrega: até <strong>15 dias úteis</strong>, com
+            estimativa até <strong id="delivery-date">—</strong>. O prazo só
+            começa após pagamento real; feriados podem alterar a data.
+          </p>
+          <button class="dialog-cancel" id="return-to-store" type="button">
+            Voltar à loja
+          </button>
+        </section>
+      </section>
+      <footer>
+        <a class="brand footer-brand" href="#inicio"
+          ><img class="brand-logo" src="logo.svg" alt="" /><span
+            class="brand-name"
+            >passo <b>forte</b></span
+          ></a
+        ><span>Seu ritmo, seu caminho. <b>♡</b></span
+        ><span>Sena Madureira · AC</span>
+      </footer>
+    </main>
+    <div class="mobile-order-bar" id="mobile-order-bar">
+      <div>
+        <small>SEU TOTAL</small><strong id="mobile-total">R$ 0,00</strong>
+      </div>
+      <button id="mobile-order-button" type="button">
+        Carrinho <span id="mobile-cart-count">0</span>
+      </button>
+    </div>
+    <dialog
+      id="payment-dialog"
+      aria-labelledby="payment-dialog-title"
+      class="payment-dialog"
+    >
+      <button
+        class="payment-close"
+        id="close-payment"
+        type="button"
+        aria-label="Fechar"
+      >
+        ×
+      </button>
+      <p class="success-kicker">MODO DE DEMONSTRAÇÃO</p>
+      <h2 id="payment-dialog-title">Pagamento Pix</h2>
+      <p class="demo-warning" id="demo-warning">
+        Esta etapa é apenas uma simulação. Nenhuma cobrança real será feita.
+      </p>
+      <div class="qr-frame">
+        <div
+          id="pix-qr"
+          role="img"
+          aria-label="QR code de demonstração, sem pagamento real"
+        ></div>
+      </div>
+      <p class="demo-code-label" id="demo-code-label">
+        Código de teste · não é um Pix
+      </p>
+      <code id="demo-pix-code"></code>
+      <div class="demo-payment-data">
+        <span>Valor simulado</span
+        ><strong id="demo-payment-total">R$ 0,00</strong>
+      </div>
+      <button
+        class="primary-action demo-confirm-button"
+        id="simulate-payment"
+        type="button"
+      >
+        Simular aprovação (DEMO)
+      </button>
+      <p class="order-footnote">
+        O botão registra apenas uma confirmação fictícia para testar a tela
+        final.
+      </p>
+    </dialog>
+    <dialog id="reset-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-mark">↺</div>
+      <h2 id="dialog-title">Recomeçar pedido?</h2>
+      <p>Suas escolhas atuais serão removidas.</p>
+      <div class="dialog-actions">
+        <button class="dialog-cancel" id="cancel-reset" type="button">
+          Continuar escolhendo</button
+        ><button class="dialog-confirm" id="confirm-reset" type="button">
+          Limpar pedido
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

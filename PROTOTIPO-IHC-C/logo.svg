@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Símbolo Açaí da Ponte</title>
+  <circle cx="32" cy="32" r="30" fill="#4B1F5E"/>
+  <path d="M13 40h38M17 40c1-10 7-16 15-16s14 6 15 16" fill="none" stroke="#FAF7F2" stroke-linecap="round" stroke-width="3.5"/>
+  <path d="M21 40v5m22-5v5M18 46h28" fill="none" stroke="#D8C7DE" stroke-linecap="round" stroke-width="2.5"/>
+  <path d="M31 15c-4 4-4 8 1 12 4-4 4-8-1-12Z" fill="#91B579"/>
+  <path d="M31 25c-1-4-1-7 1-10" fill="none" stroke="#FAF7F2" stroke-linecap="round" stroke-width="1.4"/>
+  <circle cx="39" cy="28" r="2.3" fill="#B85A78"/>
+</svg>
